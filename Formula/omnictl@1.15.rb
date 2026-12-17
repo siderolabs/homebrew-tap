@@ -4,26 +4,26 @@
 class OmnictlAT115 < Formula
   desc "CLI for Omni - SaaS-simple deployment of Kubernetes - on your own hardware."
   homepage "https://omni.siderolabs.com/"
-  version "1.15.0"
+  version "1.15.1"
   license "BUSL-1.1"
   keg_only :versioned_formula
 
   if OS.mac? && Hardware::CPU.intel?
     url "https://github.com/siderolabs/omni/releases/download/v#{version}/omnictl-darwin-amd64",
       verified: "github.com/siderolabs/omni/"
-    sha256 "b70e3e6c4e5b8938a6997e4c8d9b8ba77ac36bca6859ab81e3270162c69a5937"
+    sha256 "fcbd342eb5b83a85fa755ec57b541d03de7849f13ea64fcfc1a0666b2acf53ae"
   elsif OS.mac? && Hardware::CPU.arm?
     url "https://github.com/siderolabs/omni/releases/download/v#{version}/omnictl-darwin-arm64",
       verified: "github.com/siderolabs/omni/"
-    sha256 "2659224c7109fb12c2fe2712cdb3a3d08022a4a77dd9503e7c13c587542efbb0"
+    sha256 "3b6138ba69e1a220ed8bac3acb291be189b977a9bd7f7e1d023c384a4ade957e"
   elsif OS.linux? && Hardware::CPU.intel?
     url "https://github.com/siderolabs/omni/releases/download/v#{version}/omnictl-linux-amd64",
       verified: "github.com/siderolabs/omni/"
-    sha256 "d7191065813295a418baf2693eb8b11d8a73f639027b01d878d0fe1260f1591f"
+    sha256 "9341f9ff3f9b473d49894990d2495834ec9179313eec0934307f553bb3f3570e"
   elsif OS.linux? && Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
     url "https://github.com/siderolabs/omni/releases/download/v#{version}/omnictl-linux-arm64",
       verified: "github.com/siderolabs/omni/"
-    sha256 "2bfbf2af42a2bf30d5f8c25e3a5d9974ec4ecf24edbdc5f032fda8f9c3fa1c50"
+    sha256 "9e19100847b920203cec8a2198fcc180f5c53f2937e856b473316ad2ac056b75"
   else
     odie "Unexpected platform!"
   end
