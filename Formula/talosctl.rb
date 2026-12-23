@@ -4,29 +4,29 @@
 class Talosctl < Formula
   desc "CLI for out-of-band management of Kubernetes nodes created by Talos"
   homepage "https://talos.dev/"
-  version "1.14.8"
+  version "1.15.0"
   license "MPL-2.0"
 
   if OS.mac? && Hardware::CPU.intel?
     url "https://github.com/siderolabs/talos/releases/download/v#{version}/talosctl-darwin-amd64",
       verified: "github.com/siderolabs/talos/"
-    sha256 "45f25aa82328709acdc8e7533bce798a978dc3bcc04776a42f1662fedb33f983"
+    sha256 "159d7bc16ed1bf167b695bbf452037293d9cdc5b12621b22ff3b7666e6d4b4a7"
   elsif OS.mac? && Hardware::CPU.arm?
     url "https://github.com/siderolabs/talos/releases/download/v#{version}/talosctl-darwin-arm64",
       verified: "github.com/siderolabs/talos/"
-    sha256 "36d7d40bed75ce03e9a8e78b782b7d56b75d819fe2fe27447388149e4ab83c84"
+    sha256 "09128abdc02211ad46ff4061fddb35e677f899b01cb4d27eb88029a0a9fe88e6"
   elsif OS.linux? && Hardware::CPU.intel?
     url "https://github.com/siderolabs/talos/releases/download/v#{version}/talosctl-linux-amd64",
       verified: "github.com/siderolabs/talos/"
-    sha256 "cb13f4841d9c41763bf5e95a8a069bfac5d5e914bb99d4d0f3d53ce3b63a7ece"
+    sha256 "609de34d0484df86edd70c75b6718e5de7260f11ca7b55cd68bc629d8fccd8da"
   elsif OS.linux? && Hardware::CPU.arm? && !Hardware::CPU.is_64_bit?
     url "https://github.com/siderolabs/talos/releases/download/v#{version}/talosctl-linux-armv7",
       verified: "github.com/siderolabs/talos/"
-    sha256 "bec9cf0fa0c50e825444a7eaac67a0e514382b6cb80b4f1c2032c9b3617be46f"
+    sha256 "5d9c28e5df01b420bcb843a4260931f59e2ca1922dba13520a4b74ab06f94f6a"
   elsif OS.linux? && Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
     url "https://github.com/siderolabs/talos/releases/download/v#{version}/talosctl-linux-arm64",
       verified: "github.com/siderolabs/talos/"
-    sha256 "8ccbb38dce92262f72f1f520b19c64c1f74cae9f21e3419f86aaf170cb0083b0"
+    sha256 "039f7b831dabb96a7811d9e7330a974e9cbf16d6e6f81406a54b1a47ec146399"
   else
     odie "Unexpected platform!"
   end
